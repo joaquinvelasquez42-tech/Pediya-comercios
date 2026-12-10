@@ -148,5 +148,816 @@
       transition: all 0.2s;
     }
 
-    input:focus, select
-    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Botones */
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-outline {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    /* Selector de Roles en Login */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .role-option {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+
+    .role-option.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .role-option .emoji {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .role-option strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .role-option small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Categorías Pills */
+    .pills-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .pills-scroll::-webkit-scrollbar { display: none; }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: white;
+      border-color: var(--text);
+    }
+
+    /* Tarjeta de Producto */
+    .product-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .prod-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .prod-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .prod-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 0 0 3px;
+      color: var(--text);
+    }
+
+    .prod-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .tag-sup {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .prod-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .prod-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .prod-suggested {
+      font-size: 0.72rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      background: #f1f5f9;
+      border-radius: 11px;
+      padding: 3px;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .qty-btn.plus {
+      background: var(--primary);
+      color: white;
+    }
+
+    .qty-val {
+      font-weight: 700;
+      font-size: 0.9rem;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Métricas Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .kpi-card span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-card strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+
+    /* Badges de Estado */
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-pending { background: var(--accent-light); color: #b45309; }
+    .badge-prep { background: #dbeafe; color: #1d4ed8; }
+    .badge-done { background: var(--success-light); color: #047857; }
+
+    /* Barra de Navegación Inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 12px;
+      z-index: 60;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      padding: 4px 16px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1.25rem;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 0;
+      right: 10px;
+      background: var(--danger);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">📦</div>
+        <div class="brand-text">
+          <h1>PedíYa Comercios</h1>
+          <span id="headerSub">Abastecimiento directo sin intermediarios</span>
+        </div>
+      </div>
+      <button id="btnLogout" class="btn-ghost hidden" onclick="logout()">Salir</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- PANTALLA DE INGRESO -->
+    <div id="loginScreen">
+      <div class="card">
+        <h2 class="card-title">👋 Bienvenido</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0;">Elegí cómo querés ingresar hoy a la plataforma:</p>
+
+        <div class="role-grid">
+          <div id="roleComercio" class="role-option active" onclick="selectRole('comercio')">
+            <span class="emoji">🏪</span>
+            <strong>Comercio / Kiosco</strong>
+            <small>Hacer pedidos mayoristas</small>
+          </div>
+          <div id="roleProveedor" class="role-option" onclick="selectRole('proveedor')">
+            <span class="emoji">🚚</span>
+            <strong>Distribuidora</strong>
+            <small>Recibir y armar rutas</small>
+          </div>
+        </div>
+
+        <label>Nombre de tu negocio</label>
+        <input type="text" id="inputName" placeholder="Ej: Maxi Kiosco El Cruce" />
+
+        <label>Localidad / Zona de entrega</label>
+        <input type="text" id="inputZone" placeholder="Ej: Aguas Calientes / Perico" />
+
+        <label>Teléfono WhatsApp (opcional)</label>
+        <input type="tel" id="inputPhone" placeholder="Ej: 3884123456" />
+
+        <button class="btn btn-primary" onclick="login()">Ingresar a PedíYa →</button>
+      </div>
+    </div>
+
+    <!-- APP COMERCIO -->
+    <div id="comercioApp" class="hidden">
+      <!-- Tab 1: Catálogo -->
+      <div id="tabCatalog">
+        <div class="card" style="padding:14px;">
+          <input type="text" id="searchBox" style="margin-bottom:10px;" placeholder="🔍 Buscar gaseosas, yerba, golosinas..." oninput="renderCatalog()" />
+          <div class="pills-scroll" id="categoryPills"></div>
+        </div>
+        <div id="catalogContainer"></div>
+      </div>
+
+      <!-- Tab 2: Carrito -->
+      <div id="tabCart" class="hidden">
+        <div class="card">
+          <h3 class="card-title">🛒 Tu Pedido Actual</h3>
+          <div id="cartItemsContainer"></div>
+
+          <div id="cartSummary" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span>Costo Mayorista</span>
+                <strong id="summaryCost">$0</strong>
+              </div>
+              <div class="kpi-card" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0;">
+                <span>Ganancia Estimada</span>
+                <strong id="summaryProfit" style="color:#047857;">+$0</strong>
+              </div>
+            </div>
+
+            <label>Aclaraciones para el fletero / preventista</label>
+            <input type="text" id="inputNote" placeholder="Ej: Dejar en el local de al lado de la escuela" />
+
+            <button class="btn btn-primary" style="margin-bottom:10px;" onclick="confirmOrder()">✅ Confirmar Pedido en Sistema</button>
+            <button class="btn btn-whatsapp" onclick="sendCartWhatsApp()">📲 Enviar directo por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Mis Pedidos -->
+      <div id="tabMyOrders" class="hidden">
+        <div class="card">
+          <h3 class="card-title">📋 Historial de Pedidos</h3>
+          <div id="myOrdersContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP DISTRIBUIDORA -->
+    <div id="proveedorApp" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Pedidos Totales</span>
+          <strong id="provCount">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Facturación</span>
+          <strong id="provTotal">$0</strong>
+        </div>
+      </div>
+
+      <!-- Cargar nuevo producto -->
+      <div class="card">
+        <h3 class="card-title">➕ Agregar Producto al Catálogo</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label>Producto y bulto</label>
+            <input type="text" id="newProdName" placeholder="Ej: Fideos 500g x20" />
+          </div>
+          <div>
+            <label>Categoría</label>
+            <select id="newProdCat">
+              <option value="Bebidas">Bebidas</option>
+              <option value="Almacén">Almacén</option>
+              <option value="Golosinas">Golosinas</option>
+              <option value="Limpieza">Limpieza</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label>Precio Mayorista ($)</label>
+            <input type="number" id="newProdPrice" placeholder="12500" />
+          </div>
+          <div>
+            <label>Días de reparto</label>
+            <input type="text" id="newProdDays" placeholder="Mar y Vie" />
+          </div>
+        </div>
+        <button class="btn btn-outline" onclick="addProduct()">Guardar en Catálogo</button>
+      </div>
+
+      <!-- Bandeja de pedidos -->
+      <div class="card">
+        <h3 class="card-title">🚚 Hoja de Ruta y Pedidos</h3>
+        <div id="provOrdersContainer"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NAVEGACIÓN INFERIOR COMERCIO -->
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button id="navCatalog" class="nav-item active" onclick="switchTab('catalog')">
+      <span class="nav-icon">🏪</span>
+      <span>Catálogo</span>
+    </button>
+    <button id="navCart" class="nav-item" onclick="switchTab('cart')">
+      <span class="nav-icon">🛒</span>
+      <span>Mi Pedido</span>
+      <span id="navBadge" class="nav-badge hidden">0</span>
+    </button>
+    <button id="navOrders" class="nav-item" onclick="switchTab('orders')">
+      <span class="nav-icon">📋</span>
+      <span>Historial</span>
+    </button>
+  </nav>
+
+  <script>
+    const defaultProducts = [
+      { id: 1, name: "Gaseosa Cola 2.25L (Pack x6)", cat: "Bebidas", icon: "🥤", supplier: "Distribuidora Norte", price: 11400, margin: 0.30, days: "Mar y Jue" },
+      { id: 2, name: "Alfajor Triple Chocolate (Caja x24)", cat: "Golosinas", icon: "🍫", supplier: "Golosinas Jujuy", price: 14800, margin: 0.35, days: "Miércoles" },
+      { id: 3, name: "Yerba Mate Suave 500g (Bulto x10)", cat: "Almacén", icon: "🧉", supplier: "Distribuidora Norte", price: 18500, margin: 0.25, days: "Mar y Jue" },
+      { id: 4, name: "Galletitas Surtidas (Caja x12)", cat: "Almacén", icon: "🍪", supplier: "Golosinas Jujuy", price: 13200, margin: 0.30, days: "Miércoles" },
+      { id: 5, name: "Agua Mineral 2L (Pack x6)", cat: "Bebidas", icon: "💧", supplier: "Distribuidora Norte", price: 6900, margin: 0.35, days: "Lun, Mié, Vie" },
+      { id: 6, name: "Lavandina Concentrada 1L (Caja x12)", cat: "Limpieza", icon: "🧴", supplier: "Mayorista Limp", price: 9800, margin: 0.32, days: "Jueves" }
+    ];
+
+    let selectedRole = "comercio";
+    let activeCategory = "Todos";
+    let cart = [];
+
+    function getProducts() {
+      const saved = JSON.parse(localStorage.getItem("py_products") || "null");
+      if (!saved) {
+        localStorage.setItem("py_products", JSON.stringify(defaultProducts));
+        return defaultProducts;
+      }
+      return saved;
+    }
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById("roleComercio").classList.toggle("active", role === "comercio");
+      document.getElementById("roleProveedor").classList.toggle("active", role === "proveedor");
+    }
+
+    function login() {
+      const name = document.getElementById("inputName").value.trim();
+      const zone = document.getElementById("inputZone").value.trim() || "Zona Local";
+      const phone = document.getElementById("inputPhone").value.trim();
+      if (!name) return alert("Por favor escribí el nombre de tu negocio.");
+
+      localStorage.setItem("py_session", JSON.stringify({ name, zone, phone, role: selectedRole }));
+      initApp();
+    }
+
+    function logout() {
+      localStorage.removeItem("py_session");
+      initApp();
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabCatalog").classList.toggle("hidden", tab !== "catalog");
+      document.getElementById("tabCart").classList.toggle("hidden", tab !== "cart");
+      document.getElementById("tabMyOrders").classList.toggle("hidden", tab !== "orders");
+
+      document.getElementById("navCatalog").classList.toggle("active", tab === "catalog");
+      document.getElementById("navCart").classList.toggle("active", tab === "cart");
+      document.getElementById("navOrders").classList.toggle("active", tab === "orders");
+
+      if (tab === "cart") renderCart();
+      if (tab === "orders") renderMyOrders();
+    }
+
+    function updateQty(id, delta) {
+      const prods = getProducts();
+      const prod = prods.find(p => p.id === id);
+      const idx = cart.findIndex(c => c.id === id);
+
+      if (idx === -1 && delta > 0) {
+        cart.push({ ...prod, qty: 1 });
+      } else if (idx !== -1) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      }
+
+      updateBadge();
+      renderCatalog();
+      renderCart();
+    }
+
+    function updateBadge() {
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      const badge = document.getElementById("navBadge");
+      badge.textContent = totalItems;
+      badge.classList.toggle("hidden", totalItems === 0);
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderPills();
+      renderCatalog();
+    }
+
+    function renderPills() {
+      const cats = ["Todos", "Bebidas", "Almacén", "Golosinas", "Limpieza"];
+      document.getElementById("categoryPills").innerHTML = cats.map(c => `
+        <button class="pill ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>
+      `).join("");
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchBox").value.toLowerCase().trim();
+      const prods = getProducts().filter(p =>
+        (activeCategory === "Todos" || p.cat === activeCategory) &&
+        (!q || p.name.toLowerCase().includes(q) || p.supplier.toLowerCase().includes(q))
+      );
+
+      document.getElementById("catalogContainer").innerHTML = prods.length
+        ? prods.map(p => {
+            const item = cart.find(c => c.id === p.id);
+            const qty = item ? item.qty : 0;
+            const profit = Math.round(p.price * (p.margin || 0.3));
+            return `
+              <div class="product-card">
+                <div class="prod-icon">${p.icon || "📦"}</div>
+                <div class="prod-info">
+                  <div class="prod-title">${p.name}</div>
+                  <div class="prod-meta">
+                    <span class="tag-sup">${p.supplier}</span>
+                    <span>🚚 ${p.days}</span>
+                  </div>
+                  <div class="prod-price-row">
+                    <span class="prod-price">$${p.price.toLocaleString("es-AR")}</span>
+                    <span class="prod-suggested">Ganá ~$${profit.toLocaleString("es-AR")}</span>
+                  </div>
+                </div>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="updateQty(${p.id}, -1)">-</button>
+                  <span class="qty-val">${qty}</span>
+                  <button class="qty-btn plus" onclick="updateQty(${p.id}, 1)">+</button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : '<div class="card"><p style="text-align:center;color:var(--text-muted);">No encontramos productos con ese nombre.</p></div>';
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      const summary = document.getElementById("cartSummary");
+
+      if (!cart.length) {
+        container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px 0;">Tu carrito está vacío. Agregá bultos desde el catálogo.</p>';
+        summary.classList.add("hidden");
+        return;
+      }
+
+      summary.classList.remove("hidden");
+      let totalCost = 0;
+      let totalProfit = 0;
+
+      container.innerHTML = cart.map(i => {
+        const sub = i.price * i.qty;
+        const prof = Math.round(sub * (i.margin || 0.3));
+        totalCost += sub;
+        totalProfit += prof;
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <strong style="font-size:0.9rem;">${i.qty}x ${i.name}</strong><br>
+              <small style="color:var(--text-muted);">${i.supplier}</small>
+            </div>
+            <strong>$${sub.toLocaleString("es-AR")}</strong>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("summaryCost").textContent = "$" + totalCost.toLocaleString("es-AR");
+      document.getElementById("summaryProfit").textContent = "+$" + totalProfit.toLocaleString("es-AR");
+    }
+
+    function buildOrderObject() {
+      const session = JSON.parse(localStorage.getItem("py_session"));
+      const note = document.getElementById("inputNote").value.trim();
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      return {
+        id: Date.now(),
+        client: session.name,
+        zone: session.zone,
+        date: new Date().toLocaleString("es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
+        status: "Pendiente",
+        note,
+        items: cart.map(i => ({ ...i })),
+        total
+      };
+    }
+
+    function confirmOrder() {
+      if (!cart.length) return;
+      const order = buildOrderObject();
+      const orders = JSON.parse(localStorage.getItem("py_orders") || "[]");
+      orders.unshift(order);
+      localStorage.setItem("py_orders", JSON.stringify(orders));
+
+      cart = [];
+      document.getElementById("inputNote").value = "";
+      updateBadge();
+      renderCatalog();
+      switchTab("orders");
+      alert("¡Pedido confirmado con éxito!");
+    }
+
+    function sendCartWhatsApp() {
+      if (!cart.length) return;
+      const order = buildOrderObject();
+      const text = [
+        `*PEDIDO MAYORISTA - PedíYa Comercios*`,
+        `🏪 *Comercio:* ${order.client} (${order.zone})`,
+        `📅 *Fecha:* ${order.date}`,
+        `--------------------------`,
+        ...order.items.map(i => `• ${i.qty}x ${i.name} ($${(i.price * i.qty).toLocaleString("es-AR")})`),
+        `--------------------------`,
+        `💰 *TOTAL ESTIMADO: $${order.total.toLocaleString("es-AR")}*`,
+        order.note ? `📝 *Nota:* ${order.note}` : ""
+      ].filter(Boolean).join("\n");
+
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+
+    function renderMyOrders() {
+      const orders = JSON.parse(localStorage.getItem("py_orders") || "[]");
+      document.getElementById("myOrdersContainer").innerHTML = orders.length
+        ? orders.map(o => `
+            <div style="padding:12px 0;border-bottom:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong>Pedido #${String(o.id).slice(-4)}</strong>
+                <span class="badge ${o.status === 'Entregado' ? 'badge-done' : o.status === 'Preparando' ? 'badge-prep' : 'badge-pending'}">${o.status}</span>
+              </div>
+              <small style="color:var(--text-muted);">${o.date} · ${o.items.length} productos</small>
+              <div style="margin-top:6px;font-weight:700;color:var(--primary-dark);">Total: $${o.total.toLocaleString("es-AR")}</div>
+            </div>
+          `).join("")
+        : '<p style="text-align:center;color:var(--text-muted);">Aún no realizaste pedidos.</p>';
+    }
+
+    function addProduct() {
+      const session = JSON.parse(localStorage.getItem("py_session"));
+      const name = document.getElementById("newProdName").value.trim();
+      const cat = document.getElementById("newProdCat").value;
+      const price = Number(document.getElementById("newProdPrice").value);
+      const days = document.getElementById("newProdDays").value.trim() || "A convenir";
+
+      if (!name || !price) return alert("Completá el nombre y el precio del producto.");
+
+      const icons = { Bebidas: "🥤", Almacén: "🛒", Golosinas: "🍬", Limpieza: "🧼" };
+      const prods = getProducts();
+      prods.unshift({
+        id: Date.now(),
+        name,
+        cat,
+        icon: icons[cat] || "📦",
+        supplier: session.name,
+        price,
+        margin: 0.30,
+        days
+      });
+      localStorage.setItem("py_products", JSON.stringify(prods));
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdDays").value = "";
+      alert("Producto agregado al catálogo.");
+    }
+
+    function setOrderStatus(id, status) {
+      const orders = JSON.parse(localStorage.getItem("py_orders") || "[]");
+      const order = orders.find(o => o.id === id);
+      if (order) {
+        order.status = status;
+        localStorage.setItem("py_orders", JSON.stringify(orders));
+        renderProviderOrders();
+      }
+    }
+
+    function renderProviderOrders() {
+      const orders = JSON.parse(localStorage.getItem("py_orders") || "[]");
+      const sum = orders.reduce((acc, o) => acc + o.total, 0);
+      document.getElementById("provCount").textContent = orders.length;
+      document.getElementById("provTotal").textContent = "$" + sum.toLocaleString("es-AR");
+
+      document.getElementById("provOrdersContainer").innerHTML = orders.length
+        ? orders.map(o => `
+            <div style="padding:14px 0;border-bottom:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>🏪 ${o.client}</strong>
+                <span class="badge ${o.status === 'Entregado' ? 'badge-done' : o.status === 'Preparando' ? 'badge-prep' : 'badge-pending'}">${o.status}</span>
+              </div>
+              <small style="color:var(--text-muted);">📍 ${o.zone} · ${o.date}</small>
+              <ul style="margin:8px 0;padding-left:18px;font-size:0.88rem;">
+                ${o.items.map(i => `<li>${i.qty}x ${i.name}</li>`).join("")}
+              </ul>
+              ${o.note ? `<div style="background:#f8fafc;padding:6px 10px;border-radius:8px;font-size:0.82rem;margin-bottom:8px;">📝 ${o.note}</div>` : ""}
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <strong style="color:var(--primary-dark);">Total: $${o.total.toLocaleString("es-AR")}</strong>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-outline btn-sm" onclick="setOrderStatus(${o.id}, 'Preparando')">Preparar</button>
+                  <button class="btn btn-whatsapp btn-sm" onclick="setOrderStatus(${o.id}, 'Entregado')">Entregado</button>
+                </div>
+              </div>
+            </div>
+          `).join("")
+        : '<p style="text-align:center;color:var(--text-muted);">Todavía no entraron pedidos.</p>';
+    }
+
+    function initApp() {
+      const session = JSON.parse(localStorage.getItem("py_session") || "null");
+      document.getElementById("loginScreen").classList.toggle("hidden", !!session);
+      document.getElementById("btnLogout").classList.toggle("hidden", !session);
+      document.getElementById("comercioApp").classList.add("hidden");
+      document.getElementById("proveedorApp").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+
+      if (!session) {
+        document.getElementById("headerSub").textContent = "Abastecimiento directo sin intermediarios";
+        return;
+      }
+
+      document.getElementById("headerSub").textContent = `${session.name} · ${session.zone}`;
+
+      if (session.role === "comercio") {
+        document.getElementById("comercioApp").classList.remove("hidden");
+        document.getElementById("bottomNav").classList.remove("hidden");
+        renderPills();
+        renderCatalog();
+        updateBadge();
+      } else {
+        document.getElementById("proveedorApp").classList.remove("hidden");
+        renderProviderOrders();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
