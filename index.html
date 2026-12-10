@@ -36,14 +36,14 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-in {
-      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes splashProgress {
       0% { width: 0%; }
       100% { width: 100%; }
     }
     .splash-bar {
-      animation: splashProgress 2s linear forwards;
+      animation: splashProgress 1.9s linear forwards;
     }
   </style>
 </head>
@@ -74,7 +74,7 @@
         <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-400 mb-1">Abastecimiento Mayorista</span>
         <h1 class="text-3xl font-black tracking-tight text-white">PedíYa Comercios</h1>
         <p class="text-sm text-slate-300 mt-3 max-w-[310px] leading-relaxed font-medium">
-          Pedí directo a tus distribuidoras y preventistas desde el teléfono.
+          Pedidos directos para comercios, distribuidoras y preventistas en ruta.
         </p>
 
         <div class="mt-5 flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2.5 rounded-2xl text-lg">
@@ -82,7 +82,7 @@
           <span title="Despensa">🛒</span>
           <span title="Minimercado">🏬</span>
           <span title="Almacén">📦</span>
-          <span title="Reparto">🚚</span>
+          <span title="Preventa y Reparto">🚚</span>
         </div>
       </div>
 
@@ -90,7 +90,7 @@
         <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
           <div id="splash-progress-bar" class="h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full splash-bar"></div>
         </div>
-        <p class="text-xs text-slate-300 font-medium">Cargando catálogos y rutas...</p>
+        <p class="text-xs text-slate-300 font-medium">Preparando catálogos y rutas...</p>
       </div>
     </div>
 
@@ -145,7 +145,7 @@
       <!-- Renderizado dinámico -->
     </nav>
 
-    <!-- MODAL DE PEDIDO / CONFIRMACIONES -->
+    <!-- MODAL DE PEDIDO / DOBLE COMPROBANTE / CONFIRMACIONES -->
     <div id="modal-overlay" class="hidden absolute inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-3">
       <div id="modal-box" class="bg-white w-full sm:rounded-3xl rounded-t-3xl max-h-[90%] flex flex-col shadow-2xl overflow-hidden animate-in">
         <!-- Contenido modal dinámico -->
@@ -163,11 +163,11 @@
   <script>
     /**
      * ============================================================================
-     * PEDÍYA COMERCIOS — APLICACIÓN B2B PARA COMERCIOS Y DISTRIBUIDORAS
+     * PEDÍYA COMERCIOS — APLICACIÓN B2B PARA COMERCIOS, PROVEEDORES Y PREVENTISTAS
      * ============================================================================
      */
 
-    const STORAGE_KEY = 'pediya_comercios_app_v3';
+    const STORAGE_KEY = 'pediya_comercios_app_v4';
 
     const RUBROS_COMERCIO = ['Kiosco', 'Despensa', 'Drugstore', 'Minimercado', 'Almacén'];
     const RUBROS_PROVEEDOR = ['Todos', 'Golosinas', 'Bebidas', 'Limpieza', 'Almacén', 'Helados/Fríos', 'Panificados'];
@@ -196,7 +196,7 @@
         case 'alfajor':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#fff7ed"/>
+              <rect width="80" height="80" rx="14" fill="#fff7ed"/>
               <circle cx="64" cy="16" r="14" fill="#ffedd5"/>
               <ellipse cx="40" cy="52" rx="23" ry="8" fill="#78350f"/>
               <ellipse cx="40" cy="46" rx="23" ry="7" fill="#fef3c7"/>
@@ -209,7 +209,7 @@
         case 'caramelo':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#fdf2f8"/>
+              <rect width="80" height="80" rx="14" fill="#fdf2f8"/>
               <circle cx="18" cy="62" r="15" fill="#fce7f3"/>
               <polygon points="14,34 26,40 14,46" fill="#ec4899"/>
               <polygon points="66,34 54,40 66,46" fill="#ec4899"/>
@@ -221,7 +221,7 @@
         case 'gaseosa':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#eff6ff"/>
+              <rect width="80" height="80" rx="14" fill="#eff6ff"/>
               <circle cx="62" cy="60" r="16" fill="#dbeafe"/>
               <rect x="28" y="28" width="24" height="36" rx="6" fill="#1d4ed8"/>
               <path d="M34 28 L34 20 Q34 16 40 16 Q46 16 46 20 L46 28 Z" fill="#2563eb"/>
@@ -233,7 +233,7 @@
         case 'snack':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#fefce8"/>
+              <rect width="80" height="80" rx="14" fill="#fefce8"/>
               <circle cx="18" cy="18" r="14" fill="#fef08a"/>
               <rect x="23" y="16" width="34" height="48" rx="6" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
               <rect x="23" y="16" width="34" height="8" rx="3" fill="#dc2626"/>
@@ -245,7 +245,7 @@
         case 'limpieza':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#ecfeff"/>
+              <rect width="80" height="80" rx="14" fill="#ecfeff"/>
               <circle cx="60" cy="20" r="15" fill="#cffafe"/>
               <path d="M26 34 Q26 24 38 24 L48 24 Q54 24 54 32 L54 60 Q54 64 48 64 L30 64 Q26 64 26 60 Z" fill="#0891b2"/>
               <path d="M46 28 L50 28 L50 42 L46 42" fill="none" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round"/>
@@ -256,7 +256,7 @@
         case 'papel':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#f8fafc"/>
+              <rect width="80" height="80" rx="14" fill="#f8fafc"/>
               <circle cx="20" cy="60" r="15" fill="#e2e8f0"/>
               <rect x="20" y="24" width="40" height="36" rx="5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
               <ellipse cx="40" cy="24" rx="20" ry="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
@@ -266,7 +266,7 @@
         case 'fiambre':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#fff1f2"/>
+              <rect width="80" height="80" rx="14" fill="#fff1f2"/>
               <circle cx="62" cy="18" r="14" fill="#ffe4e6"/>
               <ellipse cx="40" cy="50" rx="22" ry="9" fill="#fda4af"/>
               <ellipse cx="40" cy="43" rx="22" ry="9" fill="#fb7185"/>
@@ -277,7 +277,7 @@
         case 'helado':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#fdf4ff"/>
+              <rect width="80" height="80" rx="14" fill="#fdf4ff"/>
               <circle cx="20" cy="20" r="14" fill="#fae8ff"/>
               <rect x="36" y="46" width="8" height="20" rx="4" fill="#d97706"/>
               <path d="M26 46 L26 26 A14 14 0 0 1 54 26 L54 46 Z" fill="#ec4899"/>
@@ -289,7 +289,7 @@
         case 'pan':
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#fffbeb"/>
+              <rect width="80" height="80" rx="14" fill="#fffbeb"/>
               <circle cx="62" cy="60" r="15" fill="#fef3c7"/>
               <path d="M16 48 Q40 24 64 48 Q64 56 54 56 L26 56 Q16 56 16 48 Z" fill="#d97706"/>
               <path d="M28 38 L33 45" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round"/>
@@ -301,7 +301,7 @@
         default:
           return `
             <svg viewBox="0 0 80 80" class="w-full h-full">
-              <rect width="80" height="80" rx="16" fill="#f0fdf4"/>
+              <rect width="80" height="80" rx="14" fill="#f0fdf4"/>
               <circle cx="62" cy="20" r="14" fill="#dcfce7"/>
               <rect x="24" y="22" width="32" height="40" rx="5" fill="#16a34a"/>
               <rect x="28" y="16" width="24" height="8" rx="3" fill="#15803d"/>
@@ -323,10 +323,16 @@
         loggedSupplierId: null,
         globalSearch: '',
         selectedRubro: 'Todos',
+        onlyHabitualesFilter: false,
         catalogSearch: '',
         onlyPromosFilter: false,
         selectedPayment: 'Efectivo contra entrega',
         orderNote: '',
+        // Estado de visita en local para el preventista
+        visitMerchantId: 'm-1',
+        visitCart: { 'pr-pal-1': 1 },
+        visitPayment: 'Efectivo contra entrega',
+        visitNote: 'Levantado durante visita al comercio.',
         carts: {
           's-palacio': { 'pr-pal-1': 1, 'pr-pal-2': 3 }
         },
@@ -555,10 +561,13 @@
             id: 'PED-2041',
             supplierId: 's-palacio',
             supplierName: 'El Palacio de las Golosinas',
+            salespersonName: 'Carlos (Preventa Zona)',
+            channel: 'Visita en local',
             merchantId: 'm-1',
             merchantName: 'Kiosco El Cruce',
             merchantType: 'Kiosco',
             merchantLocality: 'Perico, Jujuy',
+            merchantAddress: 'Av. Belgrano 412',
             createdAt: 'Hoy · 09:35 hs',
             status: 'En reparto',
             missingNote: '',
@@ -574,10 +583,13 @@
             id: 'PED-2038',
             supplierId: 's-limpio',
             supplierName: 'Todo Limpio',
+            salespersonName: 'Preventa Todo Limpio',
+            channel: 'App Comercio',
             merchantId: 'm-2',
             merchantName: 'Minimercado San Cayetano',
             merchantType: 'Minimercado',
             merchantLocality: 'El Carmen, Jujuy',
+            merchantAddress: 'San Martín 185',
             createdAt: 'Hoy · 08:15 hs',
             status: 'Confirmado',
             missingNote: '',
@@ -588,24 +600,6 @@
               { productId: 'pr-lim-3', preset: 'papel', photoData: '', name: 'Papel Higiénico Doble Hoja 30m', unitLabel: 'Bulto x 40 rollos', price: 17500, qty: 1, missing: false }
             ],
             total: 33100
-          },
-          {
-            id: 'PED-2035',
-            supplierId: 's-pepsi',
-            supplierName: 'Pepsi',
-            merchantId: 'm-3',
-            merchantName: 'Drugstore 24hs Centro',
-            merchantType: 'Drugstore',
-            merchantLocality: 'Perico Centro',
-            createdAt: 'Ayer · 18:20 hs',
-            status: 'Entregado',
-            missingNote: '',
-            paymentMethod: 'Transferencia',
-            note: '',
-            items: [
-              { productId: 'pr-pep-1', preset: 'gaseosa', photoData: '', name: 'Pepsi Regular / Black 2.25L', unitLabel: 'Botella', price: 2700, qty: 18, missing: false }
-            ],
-            total: 48600
           }
         ]
       };
@@ -693,7 +687,7 @@
       if (splashTimeout) clearTimeout(splashTimeout);
       splashTimeout = setTimeout(() => {
         skipSplash();
-      }, 2000);
+      }, 1900);
     }
 
     function skipSplash() {
@@ -703,7 +697,7 @@
       splash.classList.add('opacity-0', 'pointer-events-none');
       setTimeout(() => {
         splash.classList.add('hidden');
-      }, 250);
+      }, 240);
     }
 
     function goToHome(withSplash = false) {
@@ -721,9 +715,9 @@
       box.innerHTML = `
         <div class="p-5 space-y-4 text-center">
           <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">🔄</div>
-          <h3 class="text-base font-extrabold text-slate-900">¿Restaurar datos iniciales?</h3>
+          <h3 class="text-base font-extrabold text-slate-900">¿Restaurar datos originales?</h3>
           <p class="text-sm text-slate-500 leading-relaxed">
-            Se volverán a cargar los proveedores, comercios, precios y pedidos originales de ejemplo.
+            Se volverán a cargar los proveedores, comercios, precios y pedidos iniciales.
           </p>
           <div class="grid grid-cols-2 gap-2.5 pt-1">
             <button type="button" onclick="closeModal()" class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-bold text-slate-700">
@@ -748,7 +742,7 @@
       showToast('Datos originales restaurados.');
     }
 
-    // --- Selectores de datos ---
+    // --- Selectores ---
     function getLoggedMerchant() {
       return state.merchants.find(m => m.id === state.loggedMerchantId) || null;
     }
@@ -790,21 +784,22 @@
       return { items, totalQty, totalAmount };
     }
 
-    function renderProductVisual(prodOrPreset, sizeClass = 'w-16 h-16') {
+    // Tamaño proporcionado de imagen: 48x48 o 52x52 para no aplastar el contenido
+    function renderProductVisual(prodOrPreset, sizeClass = 'w-12 h-12') {
       const prod = typeof prodOrPreset === 'object' && prodOrPreset !== null ? prodOrPreset : null;
       const presetId = prod ? prod.preset : prodOrPreset;
       const photoData = prod && prod.photoData ? prod.photoData : '';
 
       if (photoData) {
         return `
-          <div class="${sizeClass} rounded-2xl overflow-hidden border border-slate-200 bg-white shrink-0 shadow-2xs">
+          <div class="${sizeClass} rounded-xl overflow-hidden border border-slate-200 bg-white shrink-0 shadow-2xs">
             <img src="${photoData}" alt="${escapeHtml(prod?.name || 'Producto')}" class="w-full h-full object-cover" />
           </div>
         `;
       }
 
       return `
-        <div class="${sizeClass} rounded-2xl overflow-hidden border border-slate-200/80 bg-white shrink-0 shadow-2xs">
+        <div class="${sizeClass} rounded-xl overflow-hidden border border-slate-200/80 bg-white shrink-0 shadow-2xs">
           ${getArtworkSvg(presetId)}
         </div>
       `;
@@ -822,7 +817,111 @@
       }
     }
 
-    // --- Navegación entre vistas ---
+    // --- Doble comprobante (Comerciante + Empleador / Distribuidora) ---
+    function openDualVoucherModal(orderId, initialCopy = 'merchant') {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      if (!overlay || !box) return;
+
+      const isEmployer = initialCopy === 'employer';
+      const repLabel = order.salespersonName || 'Preventa / Reparto';
+      const channelLabel = order.channel || 'App Comercio';
+
+      box.innerHTML = `
+        <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Doble Comprobante · ${escapeHtml(order.id)}</p>
+            <h3 class="text-base font-black text-slate-900">${escapeHtml(order.supplierName)}</h3>
+          </div>
+          <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">✕</button>
+        </div>
+
+        <div class="p-4 overflow-y-auto no-scrollbar space-y-3.5">
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button
+              type="button"
+              onclick="openDualVoucherModal('${order.id}', 'merchant')"
+              class="py-2 rounded-lg text-xs font-extrabold transition ${!isEmployer ? 'bg-white text-orange-600 shadow-2xs' : 'text-slate-600'}"
+            >🏪 Copia Comerciante</button>
+            <button
+              type="button"
+              onclick="openDualVoucherModal('${order.id}', 'employer')"
+              class="py-2 rounded-lg text-xs font-extrabold transition ${isEmployer ? 'bg-white text-emerald-700 shadow-2xs' : 'text-slate-600'}"
+            >🏢 Copia Empleador</button>
+          </div>
+
+          <div class="border-2 border-dashed ${isEmployer ? 'border-emerald-300 bg-emerald-50/30' : 'border-orange-300 bg-orange-50/20'} rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <div>
+                <span class="text-[11px] font-black uppercase tracking-wider ${isEmployer ? 'text-emerald-700' : 'text-orange-600'}">
+                  ${isEmployer ? 'RESUMEN PARA EMPLEADOR / DISTRIBUIDORA' : 'RESUMEN PARA EL COMERCIANTE'}
+                </span>
+                <p class="text-sm font-black text-slate-900 mt-0.5">${escapeHtml(order.id)} · ${escapeHtml(order.createdAt)}</p>
+              </div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full border ${getStatusStyle(order.status)}">${escapeHtml(order.status)}</span>
+            </div>
+
+            <div class="space-y-1 text-slate-700">
+              <p><strong>Comercio:</strong> ${escapeHtml(order.merchantName)} (${escapeHtml(order.merchantType || '')})</p>
+              <p><strong>Ubicación:</strong> ${escapeHtml(order.merchantLocality)}${order.merchantAddress ? ' · ' + escapeHtml(order.merchantAddress) : ''}</p>
+              <p><strong>Origen:</strong> ${escapeHtml(channelLabel)}</p>
+              ${isEmployer ? `<p><strong>Preventista / Emisor:</strong> ${escapeHtml(repLabel)}</p>` : ''}
+              <p><strong>Pago:</strong> ${escapeHtml(order.paymentMethod)}</p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5 space-y-1.5">
+              ${order.items.map(it => `
+                <div class="flex items-center justify-between gap-2 ${it.missing ? 'text-rose-700' : 'text-slate-800'}">
+                  <span class="truncate"><strong>${it.qty}x</strong> ${escapeHtml(it.name)} ${it.missing ? '[FALTA]' : ''}</span>
+                  <span class="font-bold shrink-0">${formatARS(it.price * it.qty)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            ${order.note ? `<p class="text-xs text-slate-600 italic">Nota: "${escapeHtml(order.note)}"</p>` : ''}
+
+            <div class="flex items-center justify-between pt-1.5 border-t border-slate-200">
+              <span class="font-bold text-slate-700">Total del pedido</span>
+              <span class="text-lg font-black text-slate-900">${formatARS(order.total)}</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="shareVoucherWhatsApp('${order.id}', '${isEmployer ? 'employer' : 'merchant'}')"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3 rounded-2xl shadow-xs transition active:scale-[0.98]"
+          >
+            Enviar ${isEmployer ? 'Copia Empleador' : 'Copia Comerciante'} por WhatsApp →
+          </button>
+        </div>
+      `;
+
+      overlay.classList.remove('hidden');
+    }
+
+    function shareVoucherWhatsApp(orderId, copyType = 'merchant') {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      const isEmployer = copyType === 'employer';
+      const lines = [
+        isEmployer
+          ? `*COMPROBANTE EMPLEADOR · ${order.id}*`
+          : `*COMPROBANTE COMERCIANTE · ${order.id}*`,
+        `🏢 Distribuidora: ${order.supplierName}`,
+        `🏪 Comercio: ${order.merchantName} (${order.merchantLocality})`,
+        `📌 Canal: ${order.channel || 'App'} · Estado: ${order.status}`,
+        ...(isEmployer ? [`🙋 Preventista: ${order.salespersonName || 'Preventa'}`] : []),
+        `💳 Pago: ${order.paymentMethod}`,
+        ...order.items.map(i => `• ${i.qty}x ${i.name}${i.missing ? ' [FALTA]' : ''} - ${formatARS(i.price * i.qty)}`),
+        `💰 *Total: ${formatARS(order.total)}*`
+      ];
+      if (order.note) lines.push(`📝 Nota: ${order.note}`);
+      window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    }
+
+    // --- Navegación ---
     function enterMerchantMode() {
       if (state.loggedMerchantId && getLoggedMerchant()) {
         state.view = 'merchant';
@@ -941,7 +1040,7 @@
       render();
     }
 
-    // --- Acciones del Carrito y Pedidos (Comerciante) ---
+    // --- Carrito y Pedidos (Comerciante) ---
     function changeQty(supplierId, productId, delta) {
       const sup = getSupplier(supplierId);
       const prod = sup.products.find(p => p.id === productId);
@@ -1072,7 +1171,7 @@
           </div>
 
           <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg transition active:scale-[0.98]">
-            Confirmar y Enviar Pedido ✓
+            Confirmar y Generar Doble Comprobante ✓
           </button>
         </form>
       `;
@@ -1092,10 +1191,13 @@
         id: orderId,
         supplierId: sup.id,
         supplierName: sup.name,
+        salespersonName: sup.repName || 'Preventa Directa',
+        channel: 'App Comercio',
         merchantId: merchant.id,
         merchantName: merchant.name,
         merchantType: merchant.type,
         merchantLocality: merchant.locality,
+        merchantAddress: merchant.address || '',
         createdAt: 'Recién · Hoy',
         status: 'Pendiente',
         paymentMethod: state.selectedPayment || sup.paymentMethods[0],
@@ -1123,7 +1225,7 @@
       saveState();
       closeModal();
       render();
-      showToast(`¡Pedido ${orderId} enviado a ${sup.name}!`);
+      openDualVoucherModal(orderId, 'merchant');
     }
 
     function cancelMerchantOrder(orderId) {
@@ -1160,6 +1262,92 @@
       } else {
         showToast('Los artículos de ese pedido no tienen stock hoy.');
       }
+    }
+
+    // --- Preventista levantando pedido en visita al comercio ---
+    function changeVisitQty(sup, productId, delta) {
+      const prod = sup.products.find(p => p.id === productId);
+      if (!prod) return;
+      const isAvailable = prod.stockStatus ? prod.stockStatus !== 'out' : prod.inStock;
+      if (!isAvailable && delta > 0) {
+        showToast('Sin stock por hoy.');
+        return;
+      }
+      const minQ = Math.max(1, Number(prod.minQty || 1));
+      if (!state.visitCart) state.visitCart = {};
+      const current = state.visitCart[productId] || 0;
+      let next = current;
+
+      if (delta > 0) {
+        next = current === 0 ? minQ : current + 1;
+      } else {
+        next = current <= minQ ? 0 : current - 1;
+      }
+
+      if (next === 0) delete state.visitCart[productId];
+      else state.visitCart[productId] = next;
+
+      saveState();
+      render();
+    }
+
+    function submitVisitOrder(e, sup) {
+      e.preventDefault();
+      const merchant = state.merchants.find(m => m.id === state.visitMerchantId) || state.merchants[0];
+      const cart = state.visitCart || {};
+      const items = [];
+      let total = 0;
+
+      Object.entries(cart).forEach(([prodId, qty]) => {
+        if (qty > 0) {
+          const prod = sup.products.find(p => p.id === prodId);
+          if (prod) {
+            items.push({
+              productId: prod.id,
+              preset: prod.preset,
+              photoData: prod.photoData || '',
+              name: prod.name,
+              unitLabel: prod.unitLabel || prod.pack || 'Unidad',
+              price: prod.price,
+              qty,
+              missing: false
+            });
+            total += prod.price * qty;
+          }
+        }
+      });
+
+      if (items.length === 0) {
+        showToast('Sumá al menos 1 producto en el pedido de visita.');
+        return;
+      }
+
+      const orderId = 'PED-' + Math.floor(2050 + Math.random() * 7900);
+      const newOrder = {
+        id: orderId,
+        supplierId: sup.id,
+        supplierName: sup.name,
+        salespersonName: sup.repName || 'Preventa en Ruta',
+        channel: 'Visita en local',
+        merchantId: merchant.id,
+        merchantName: merchant.name,
+        merchantType: merchant.type,
+        merchantLocality: merchant.locality,
+        merchantAddress: merchant.address || '',
+        createdAt: 'Visita · Hoy',
+        status: 'Confirmado',
+        paymentMethod: state.visitPayment || sup.paymentMethods[0],
+        note: (document.getElementById('visit-note-input')?.value || state.visitNote || '').trim(),
+        items,
+        total
+      };
+
+      state.orders.unshift(newOrder);
+      state.visitCart = {};
+      state.supplierTab = 'orders';
+      saveState();
+      render();
+      openDualVoucherModal(orderId, 'employer');
     }
 
     // --- Acciones del Proveedor / Preventista ---
@@ -1216,22 +1404,6 @@
       showToast(order.items[idx].missing
         ? `Faltante marcado: ${order.items[idx].name}`
         : `Faltante quitado: ${order.items[idx].name}`);
-    }
-
-    function shareOrderWhatsApp(orderId) {
-      const order = state.orders.find(o => o.id === orderId);
-      if (!order) return;
-      const lines = [
-        `*PedíYa Comercios · ${order.id}*`,
-        `🏪 Comercio: ${order.merchantName} (${order.merchantLocality})`,
-        `🚚 Proveedor: ${order.supplierName}`,
-        `📌 Estado: ${order.status}`,
-        `💳 Pago: ${order.paymentMethod}`,
-        ...order.items.map(i => `• ${i.qty}x ${i.name}${i.missing ? ' [FALTA]' : ''} - ${formatARS(i.price * i.qty)}`),
-        `💰 *Total: ${formatARS(order.total)}*`
-      ];
-      if (order.note) lines.push(`📝 Nota: ${order.note}`);
-      window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
     }
 
     function cycleSupplierStockStatus(productId) {
@@ -1308,7 +1480,7 @@
         if (preview) {
           preview.innerHTML = `<img src="${newProductPhotoBase64}" alt="Vista previa" class="w-full h-full object-cover" />`;
         }
-        showToast('Foto cargada para el producto.');
+        showToast('Foto cargada.');
       };
       reader.readAsDataURL(file);
     }
@@ -1333,7 +1505,7 @@
         prod.photoData = String(reader.result || '');
         saveState();
         render();
-        showToast('Imagen del artículo actualizada.');
+        showToast('Foto del artículo actualizada.');
       };
       reader.readAsDataURL(file);
     }
@@ -1345,7 +1517,7 @@
       if (state.carts[sup.id]) delete state.carts[sup.id][productId];
       saveState();
       render();
-      showToast('Artículo eliminado del catálogo.');
+      showToast('Artículo eliminado.');
     }
 
     function addSupplierProduct(e) {
@@ -1386,7 +1558,7 @@
 
       saveState();
       render();
-      showToast(`"${name}" publicado en el catálogo.`);
+      showToast(`"${name}" publicado.`);
     }
 
     function saveSupplierProfile(e) {
@@ -1399,6 +1571,7 @@
         sup.initials = makeInitials(newName);
       }
       sup.rubro = document.getElementById('prof-rubro')?.value || sup.rubro;
+      sup.repName = (document.getElementById('prof-rep')?.value || '').trim() || sup.repName;
       sup.zone = (document.getElementById('prof-zone')?.value || '').trim() || sup.zone;
       sup.deliveryDays = (document.getElementById('prof-days')?.value || '').trim() || sup.deliveryDays;
       sup.minOrder = parseInt(document.getElementById('prof-min')?.value || '0', 10) || 0;
@@ -1448,6 +1621,7 @@
         favorites: ['s-palacio', 's-pepsi']
       });
       state.loggedMerchantId = newId;
+      state.visitMerchantId = newId;
       state.view = 'merchant';
       state.merchantTab = 'directory';
       saveState();
@@ -1459,6 +1633,7 @@
       e.preventDefault();
       const name = (document.getElementById('reg-s-name')?.value || '').trim();
       const rubro = document.getElementById('reg-s-rubro')?.value || 'Golosinas';
+      const repName = (document.getElementById('reg-s-rep')?.value || '').trim() || 'Preventa Directa';
       const zone = (document.getElementById('reg-s-zone')?.value || '').trim() || 'Perico y El Carmen';
       const deliveryDays = (document.getElementById('reg-s-days')?.value || '').trim() || 'Mar y Jue · Mañana';
       const username = (document.getElementById('reg-s-user')?.value || '').trim();
@@ -1489,7 +1664,7 @@
         fiscalTag: 'Emite Factura A/B',
         username,
         password,
-        repName: 'Preventa Directa',
+        repName,
         paymentMethods: selectedPM.length > 0 ? selectedPM : ['Efectivo contra entrega', 'Transferencia'],
         products: [
           {
@@ -1514,11 +1689,11 @@
       state.supplierTab = 'catalog';
       saveState();
       render();
-      showToast(`¡${name} creada! Ya podés cargar tu catálogo.`);
+      showToast(`¡${name} creada!`);
     }
 
     // ============================================================================
-    // VISTAS / RENDERIZADORES (ESCALA MÓVIL CÓMODA TIPO APP DE REPARTO)
+    // VISTAS / RENDERIZADORES
     // ============================================================================
 
     function renderWelcomeView() {
@@ -1530,11 +1705,11 @@
           <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-orange-950 text-white rounded-3xl p-4 shadow-md space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">App Mayorista B2B</span>
-              <span class="text-xs font-bold bg-white/10 px-3 py-0.5 rounded-full text-slate-200">Pedidos Directos</span>
+              <span class="text-xs font-bold bg-white/10 px-3 py-0.5 rounded-full text-slate-200">Pedidos y Ruta</span>
             </div>
             <h2 class="text-xl font-black leading-snug">PedíYa Comercios</h2>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Consultá catálogos con imágenes, revisá mínimos y promos, y enviá tus pedidos al instante.
+              Comprá directo desde tu local o levantá pedidos en visita con doble comprobante al instante.
             </p>
             <div class="grid grid-cols-3 gap-2 pt-1 text-center">
               <div class="bg-white/5 border border-white/10 rounded-2xl p-2.5">
@@ -1558,12 +1733,12 @@
             class="w-full bg-white hover:bg-orange-50/50 border border-slate-200 hover:border-orange-300 rounded-2xl p-4 text-left shadow-xs transition active:scale-[0.99] flex items-center justify-between gap-3"
           >
             <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-3xl shrink-0">🏪</div>
+              <div class="w-13 h-13 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl shrink-0">🏪</div>
               <div class="min-w-0">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Comprar al por mayor</span>
                 <h3 class="text-base font-black text-slate-900">Soy Comerciante</h3>
                 <p class="text-xs text-slate-500 truncate mt-0.5">
-                  ${loggedM ? `Sesión activa: ${escapeHtml(loggedM.name)}` : 'Catálogos, precios, pedidos y datos de tu local'}
+                  ${loggedM ? `Sesión activa: ${escapeHtml(loggedM.name)}` : 'Catálogos, promos, resumen por proveedor y comprobantes'}
                 </p>
               </div>
             </div>
@@ -1576,12 +1751,12 @@
             class="w-full bg-white hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-300 rounded-2xl p-4 text-left shadow-xs transition active:scale-[0.99] flex items-center justify-between gap-3"
           >
             <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl shrink-0">🚚</div>
+              <div class="w-13 h-13 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0">🚚</div>
               <div class="min-w-0">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Reparto y catálogo</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Preventa, catálogo y reparto</span>
                 <h3 class="text-base font-black text-slate-900">Soy Proveedor / Preventista</h3>
                 <p class="text-xs text-slate-500 truncate mt-0.5">
-                  ${loggedS ? `Sesión activa: ${escapeHtml(loggedS.name)}` : 'Pedidos entrantes, precios, fotos, stock y reparto'}
+                  ${loggedS ? `Sesión activa: ${escapeHtml(loggedS.name)}` : 'Levantá pedidos en visita, editá precios y stock'}
                 </p>
               </div>
             </div>
@@ -1597,7 +1772,7 @@
               <div class="w-12 h-12 rounded-2xl bg-white/10 text-orange-400 flex items-center justify-center text-2xl font-black shrink-0">+</div>
               <div>
                 <h3 class="text-sm font-extrabold text-white">Crear Nuevo Perfil</h3>
-                <p class="text-xs text-slate-300 mt-0.5">Registrá tu comercio o tu distribuidora</p>
+                <p class="text-xs text-slate-300 mt-0.5">Registrá un comercio o una distribuidora</p>
               </div>
             </div>
             <span class="text-orange-400 font-black text-lg">→</span>
@@ -1611,7 +1786,7 @@
         <div class="space-y-3.5 animate-in">
           <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-xs space-y-3.5">
             <div class="flex items-center gap-3">
-              <div class="w-13 h-13 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl shrink-0">
                 🏪
               </div>
               <div>
@@ -1647,8 +1822,8 @@
 
           <div class="bg-slate-900 text-white rounded-3xl p-4 space-y-2.5 shadow-sm">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">⚡ Ingreso rápido (1 toque)</span>
-              <p class="text-xs text-slate-300 mt-0.5">Elegí un comercio para probar:</p>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">⚡ Ingreso rápido</span>
+              <p class="text-xs text-slate-300 mt-0.5">Elegí un comercio para entrar directo:</p>
             </div>
             <div class="flex flex-wrap gap-2">
               ${state.merchants.map(m => `
@@ -1736,7 +1911,8 @@
 
       const matchedSuppliers = state.suppliers.filter(sup => {
         const matchesRubro = state.selectedRubro === 'Todos' || sup.rubro === state.selectedRubro;
-        if (!matchesRubro) return false;
+        const matchesFav = !state.onlyHabitualesFilter || merchant.favorites.includes(sup.id);
+        if (!matchesRubro || !matchesFav) return false;
         if (!q) return true;
         const inSup = sup.name.toLowerCase().includes(q) || sup.rubro.toLowerCase().includes(q) || sup.zone.toLowerCase().includes(q);
         const inProds = sup.products.some(p => p.name.toLowerCase().includes(q));
@@ -1755,18 +1931,18 @@
         return `
           <div
             onclick="openSupplierCatalog('${sup.id}')"
-            class="bg-white rounded-2xl p-4 border ${cartSum.totalQty > 0 ? 'border-orange-400 ring-1 ring-orange-400/30' : 'border-slate-200'} shadow-xs hover:border-orange-400 transition cursor-pointer active:scale-[0.99] space-y-2.5"
+            class="bg-white rounded-2xl p-3.5 border ${cartSum.totalQty > 0 ? 'border-orange-400 ring-1 ring-orange-400/30' : 'border-slate-200'} shadow-xs hover:border-orange-400 transition cursor-pointer active:scale-[0.99] space-y-2.5"
           >
             <div class="flex items-start justify-between gap-2.5">
               <div class="flex items-center gap-3 min-w-0">
-                <div class="w-12 h-12 rounded-2xl ${sup.color} font-black text-base flex items-center justify-center shrink-0 shadow-xs">
+                <div class="w-11 h-11 rounded-xl ${sup.color} font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
                   ${escapeHtml(sup.initials)}
                 </div>
                 <div class="min-w-0">
                   <h3 class="font-extrabold text-base text-slate-900 truncate">${escapeHtml(sup.name)}</h3>
-                  <div class="flex items-center gap-1.5 flex-wrap mt-1">
-                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${sup.badgeBg}">${escapeHtml(sup.rubro)}</span>
-                    ${promoCount > 0 ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-orange-100 text-orange-700">🔥 ${promoCount} promo${promoCount > 1 ? 's' : ''}</span>` : ''}
+                  <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-md ${sup.badgeBg}">${escapeHtml(sup.rubro)}</span>
+                    ${promoCount > 0 ? `<span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-orange-100 text-orange-700">🔥 ${promoCount} promo${promoCount > 1 ? 's' : ''}</span>` : ''}
                   </div>
                 </div>
               </div>
@@ -1787,7 +1963,7 @@
             </div>
 
             <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-semibold px-2.5 py-1 rounded-md ${sup.fiscalTag.includes('Factura') ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slate-600'}">
+              <span class="font-semibold px-2.5 py-0.5 rounded-md ${sup.fiscalTag.includes('Factura') ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slate-600'}">
                 ${escapeHtml(sup.fiscalTag)}
               </span>
               ${cartSum.totalQty > 0
@@ -1848,46 +2024,59 @@
               ` : ''}
             </div>
 
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
-              ${RUBROS_PROVEEDOR.map(rubro => {
-                const active = state.selectedRubro === rubro;
-                return `
-                  <button
-                    type="button"
-                    onclick="state.selectedRubro = '${rubro}'; saveState(); render();"
-                    class="px-3.5 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition ${active
-                      ? 'bg-orange-600 text-white shadow-xs'
-                      : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}"
-                  >
-                    ${escapeHtml(rubro)}
-                  </button>
-                `;
-              }).join('')}
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="state.onlyHabitualesFilter = !state.onlyHabitualesFilter; saveState(); render();"
+                class="px-3 py-1.5 rounded-full text-xs font-extrabold border shrink-0 transition ${state.onlyHabitualesFilter
+                  ? 'bg-amber-400 text-slate-950 border-amber-400'
+                  : 'bg-white text-slate-700 border-slate-200'}"
+              >
+                ★ Solo Habituales
+              </button>
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                ${RUBROS_PROVEEDOR.map(rubro => {
+                  const active = state.selectedRubro === rubro;
+                  return `
+                    <button
+                      type="button"
+                      onclick="state.selectedRubro = '${rubro}'; saveState(); render();"
+                      class="px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition ${active
+                        ? 'bg-orange-600 text-white shadow-xs'
+                        : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}"
+                    >
+                      ${escapeHtml(rubro)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
             </div>
           </div>
 
-          <section class="space-y-2.5">
-            <div class="flex items-center justify-between px-0.5">
-              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">★ Proveedores Habituales</h2>
-              <span class="text-xs font-bold text-slate-500">${habituales.length}</span>
-            </div>
-            ${habituales.length > 0
-              ? `<div class="space-y-2.5">${habituales.map(renderSupCard).join('')}</div>`
-              : `<div class="bg-white rounded-2xl p-4 border border-dashed border-slate-300 text-center text-xs text-slate-500">
-                   Tocá ☆ en cualquier proveedor para guardarlo como habitual.
-                 </div>`
-            }
-          </section>
+          ${!state.onlyHabitualesFilter ? `
+            <section class="space-y-2">
+              <div class="flex items-center justify-between px-0.5">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">★ Habituales</h2>
+                <span class="text-xs font-bold text-slate-500">${habituales.length}</span>
+              </div>
+              ${habituales.length > 0
+                ? `<div class="space-y-2.5">${habituales.map(renderSupCard).join('')}</div>`
+                : `<div class="bg-white rounded-2xl p-3.5 border border-dashed border-slate-300 text-center text-xs text-slate-500">
+                     Tocá ☆ en cualquier proveedor para guardarlo como habitual.
+                   </div>`
+              }
+            </section>
+          ` : ''}
 
-          <section class="space-y-2.5">
+          <section class="space-y-2">
             <div class="flex items-center justify-between px-0.5">
-              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">📍 Proveedores de la Zona</h2>
-              <span class="text-xs font-bold text-emerald-700">${zonaList.length} activos</span>
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">${state.onlyHabitualesFilter ? '★ Mis Proveedores Habituales' : '📍 Proveedores de la Zona'}</h2>
+              <span class="text-xs font-bold text-emerald-700">${zonaList.length}</span>
             </div>
             ${zonaList.length > 0
               ? `<div class="space-y-2.5">${zonaList.map(renderSupCard).join('')}</div>`
               : `<div class="bg-white rounded-2xl p-5 border border-slate-200 text-center text-sm text-slate-500">
-                   No encontramos proveedores o artículos con esa búsqueda.
+                   No encontramos proveedores con este filtro.
                  </div>`
             }
           </section>
@@ -1911,24 +2100,24 @@
 
       return `
         <div class="space-y-3.5 animate-in">
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <button
                 type="button"
                 onclick="switchMerchantTab('directory')"
-                class="text-xs font-extrabold text-slate-800 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition"
+                class="text-xs font-extrabold text-slate-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition"
               >
                 ← Proveedores
               </button>
-              <span class="text-xs font-bold px-3 py-1 rounded-full ${sup.badgeBg}">${escapeHtml(sup.rubro)}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${sup.badgeBg}">${escapeHtml(sup.rubro)}</span>
             </div>
 
             <div class="flex items-center gap-3">
-              <div class="w-13 h-13 rounded-2xl ${sup.color} font-black text-base flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-xl ${sup.color} font-black text-sm flex items-center justify-center shrink-0">
                 ${escapeHtml(sup.initials)}
               </div>
               <div class="min-w-0 flex-1">
-                <h2 class="text-lg font-black text-slate-900 leading-tight truncate">${escapeHtml(sup.name)}</h2>
+                <h2 class="text-base font-black text-slate-900 leading-tight truncate">${escapeHtml(sup.name)}</h2>
                 <p class="text-xs text-slate-600 mt-0.5">🚚 ${escapeHtml(sup.deliveryDays)} · Mín: <strong>${formatARS(sup.minOrder)}</strong></p>
                 <p class="text-xs text-slate-500 mt-0.5">Pagos: ${sup.paymentMethods.map(escapeHtml).join(' · ')}</p>
               </div>
@@ -1951,14 +2140,14 @@
                   value="${escapeHtml(state.catalogSearch)}"
                   oninput="state.catalogSearch = this.value; saveState(); render();"
                   placeholder="Buscar en este catálogo..."
-                  class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/40"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/40"
                 />
-                <span class="absolute left-3 top-2.5 text-sm text-slate-400">🔍</span>
+                <span class="absolute left-3 top-2 text-sm text-slate-400">🔍</span>
               </div>
               <button
                 type="button"
                 onclick="state.onlyPromosFilter = !state.onlyPromosFilter; saveState(); render();"
-                class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold border transition shrink-0 ${state.onlyPromosFilter
+                class="px-3 py-2 rounded-xl text-xs font-extrabold border transition shrink-0 ${state.onlyPromosFilter
                   ? 'bg-orange-600 text-white border-orange-600'
                   : 'bg-orange-50 text-orange-700 border-orange-200'}"
               >
@@ -1967,7 +2156,7 @@
             </div>
           </div>
 
-          <div class="space-y-2.5 pb-10">
+          <div class="space-y-2 pb-10">
             ${filteredProds.length > 0 ? filteredProds.map(prod => {
               const qty = cart[prod.id] || 0;
               const stockStatus = prod.stockStatus || (prod.inStock ? 'available' : 'out');
@@ -1975,23 +2164,23 @@
               const minQ = Math.max(1, Number(prod.minQty || 1));
 
               const stockBadge = isOut
-                ? `<span class="text-[11px] font-extrabold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md">Sin Stock hoy</span>`
+                ? `<span class="text-[11px] font-extrabold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-md">Sin Stock</span>`
                 : stockStatus === 'low'
                   ? `<span class="text-[11px] font-extrabold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md">Últimas u.</span>`
                   : `<span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-md">En Stock</span>`;
 
               return `
-                <div class="bg-white rounded-2xl p-3.5 border ${qty > 0 ? 'border-orange-400 ring-1 ring-orange-400/30' : 'border-slate-200'} ${isOut ? 'opacity-70' : ''} shadow-2xs flex items-center gap-3">
-                  ${renderProductVisual(prod, 'w-18 h-18')}
+                <div class="bg-white rounded-2xl p-3 border ${qty > 0 ? 'border-orange-400 ring-1 ring-orange-400/30' : 'border-slate-200'} ${isOut ? 'opacity-70' : ''} shadow-2xs flex items-center gap-3">
+                  ${renderProductVisual(prod, 'w-12 h-12')}
                   <div class="flex-1 min-w-0">
                     <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(prod.name)}</h3>
-                    <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                    <div class="flex items-center gap-1 flex-wrap mt-1">
                       <span class="text-[11px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${escapeHtml(prod.unitLabel || prod.pack || 'Unidad')}</span>
-                      <span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md">Mín: ${minQ} u.</span>
+                      <span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded-md">Mín: ${minQ}</span>
                       ${stockBadge}
-                      ${prod.isPromo ? `<span class="text-[11px] font-extrabold bg-orange-100 text-orange-700 px-2 py-0.5 rounded-md">🔥 ${escapeHtml(prod.promoText || 'PROMO')}</span>` : ''}
+                      ${prod.isPromo ? `<span class="text-[11px] font-extrabold bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded-md">🔥 ${escapeHtml(prod.promoText || 'PROMO')}</span>` : ''}
                     </div>
-                    <div class="flex items-baseline gap-2 flex-wrap mt-1.5">
+                    <div class="flex items-baseline gap-1.5 flex-wrap mt-1">
                       <span class="text-base font-black text-slate-900">${formatARS(prod.price)}</span>
                       <span class="text-xs font-medium text-slate-400">c/u</span>
                       ${qty > 0 ? `<span class="text-xs font-extrabold text-orange-600">· Sub: ${formatARS(prod.price * qty)}</span>` : ''}
@@ -2005,17 +2194,17 @@
                         onclick="changeQty('${sup.id}', '${prod.id}', -1)"
                         class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-black text-lg flex items-center justify-center active:scale-90 transition"
                       >−</button>
-                      <span class="w-7 text-center text-sm font-black text-slate-900">${qty}</span>
+                      <span class="w-6 text-center text-sm font-black text-slate-900">${qty}</span>
                     ` : ''}
                     <button
                       type="button"
                       ${isOut ? 'disabled' : ''}
                       onclick="changeQty('${sup.id}', '${prod.id}', 1)"
-                      class="h-9 ${qty > 0 ? 'w-9' : 'px-3.5'} rounded-xl font-extrabold text-xs flex items-center justify-center transition ${!isOut
+                      class="h-9 ${qty > 0 ? 'w-9' : 'px-3'} rounded-xl font-extrabold text-xs flex items-center justify-center transition ${!isOut
                         ? 'bg-orange-600 hover:bg-orange-700 text-white shadow-xs active:scale-90'
                         : 'bg-slate-100 text-slate-400 cursor-not-allowed'}"
                     >
-                      ${qty > 0 ? '+' : minQ > 1 ? `+ ${minQ} u.` : '+ Sumar'}
+                      ${qty > 0 ? '+' : minQ > 1 ? `+ ${minQ}` : '+ Sumar'}
                     </button>
                   </div>
                 </div>
@@ -2035,6 +2224,14 @@
       const myMerchantOrders = state.orders.filter(o => o.merchantId === m.id);
       const listToShow = myMerchantOrders.length > 0 ? myMerchantOrders : state.orders;
 
+      // Resumen de compras por proveedor
+      const bySupplier = {};
+      listToShow.forEach(o => {
+        if (o.status === 'Cancelado') return;
+        bySupplier[o.supplierName] = (bySupplier[o.supplierName] || 0) + Number(o.total || 0);
+      });
+      const supEntries = Object.entries(bySupplier);
+
       return `
         <div class="space-y-3.5 animate-in">
           <div class="flex items-center justify-between">
@@ -2045,17 +2242,31 @@
             <button
               type="button"
               onclick="switchMerchantTab('directory')"
-              class="text-xs font-extrabold text-orange-600 bg-orange-50 hover:bg-orange-100 px-3.5 py-2.5 rounded-xl transition"
+              class="text-xs font-extrabold text-orange-600 bg-orange-50 hover:bg-orange-100 px-3.5 py-2 rounded-xl transition"
             >
               + Nuevo pedido
             </button>
           </div>
 
+          ${supEntries.length > 0 ? `
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">📊 Resumen por Proveedor</h3>
+              <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                ${supEntries.map(([sName, amt]) => `
+                  <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 shrink-0">
+                    <p class="text-xs font-bold text-slate-700 truncate max-w-[140px]">${escapeHtml(sName)}</p>
+                    <p class="text-sm font-black text-slate-900">${formatARS(amt)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
           ${listToShow.length > 0 ? listToShow.map(order => `
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="text-xs font-black text-slate-900">${escapeHtml(order.id)}</span>
                     <span class="text-xs text-slate-400">· ${escapeHtml(order.createdAt)}</span>
                   </div>
@@ -2085,21 +2296,21 @@
 
               ${order.note ? `<p class="text-xs text-slate-500 italic">📝 "${escapeHtml(order.note)}"</p>` : ''}
 
-              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2">
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <button
                     type="button"
                     onclick="repeatOrder('${order.id}')"
-                    class="bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-extrabold text-xs px-3.5 py-2 rounded-xl transition active:scale-95"
+                    class="bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-extrabold text-xs px-3 py-1.5 rounded-xl transition active:scale-95"
                   >
                     🔁 Repetir
                   </button>
                   <button
                     type="button"
-                    onclick="shareOrderWhatsApp('${order.id}')"
-                    class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs px-3 py-2 rounded-xl transition"
+                    onclick="openDualVoucherModal('${order.id}', 'merchant')"
+                    class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3 py-1.5 rounded-xl transition"
                   >
-                    WhatsApp
+                    🧾 Comprobante
                   </button>
                 </div>
                 ${order.status === 'Pendiente' ? `
@@ -2127,7 +2338,7 @@
         <div class="space-y-3.5 animate-in">
           <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-xs space-y-3.5">
             <div class="flex items-center gap-3">
-              <div class="w-13 h-13 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
                 🔐
               </div>
               <div>
@@ -2163,7 +2374,7 @@
 
           <div class="bg-slate-900 text-white rounded-3xl p-4 space-y-2.5 shadow-sm">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">⚡ Ingreso rápido (1 toque)</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">⚡ Ingreso rápido</span>
               <p class="text-xs text-slate-300 mt-0.5">Elegí una distribuidora para entrar directo:</p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -2182,22 +2393,131 @@
       `;
     }
 
+    // Nueva pestaña para que el preventista levante pedido en visita al comercio
+    function renderSupplierVisitOrder(sup) {
+      const selectedM = state.merchants.find(m => m.id === state.visitMerchantId) || state.merchants[0];
+      const vCart = state.visitCart || {};
+      let vTotal = 0;
+      let vQty = 0;
+
+      Object.entries(vCart).forEach(([pid, q]) => {
+        const p = sup.products.find(x => x.id === pid);
+        if (p && q > 0) {
+          vTotal += p.price * q;
+          vQty += q;
+        }
+      });
+
+      return `
+        <form onsubmit="submitVisitOrder(event, getLoggedSupplier())" class="space-y-3.5 animate-in pb-6">
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">En Ruta · Visita a Local</span>
+                <h2 class="text-base font-black text-slate-900">Levantar Pedido en Visita</h2>
+              </div>
+              <span class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">${escapeHtml(sup.repName || 'Preventa')}</span>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Comercio visitado</label>
+              <select
+                onchange="state.visitMerchantId = this.value; saveState(); render();"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-900"
+              >
+                ${state.merchants.map(m => `
+                  <option value="${m.id}" ${m.id === selectedM.id ? 'selected' : ''}>
+                    ${escapeHtml(m.name)} (${escapeHtml(m.locality)})
+                  </option>
+                `).join('')}
+              </select>
+              <p class="text-xs text-slate-500 mt-1">📍 ${escapeHtml(selectedM.locality)}${selectedM.address ? ' · ' + escapeHtml(selectedM.address) : ''}</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 px-0.5">Artículos de ${escapeHtml(sup.name)}</h3>
+            ${sup.products.map(prod => {
+              const qty = vCart[prod.id] || 0;
+              const isOut = prod.stockStatus ? prod.stockStatus === 'out' : !prod.inStock;
+              const minQ = Math.max(1, Number(prod.minQty || 1));
+
+              return `
+                <div class="bg-white rounded-2xl p-3 border ${qty > 0 ? 'border-emerald-500 ring-1 ring-emerald-500/30' : 'border-slate-200'} ${isOut ? 'opacity-65' : ''} flex items-center gap-3 shadow-2xs">
+                  ${renderProductVisual(prod, 'w-11 h-11')}
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(prod.name)}</p>
+                    <p class="text-xs text-slate-500">${escapeHtml(prod.unitLabel || 'Unidad')} · Mín ${minQ} · <strong>${formatARS(prod.price)}</strong></p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${qty > 0 ? `
+                      <button type="button" onclick="changeVisitQty(getLoggedSupplier(), '${prod.id}', -1)" class="w-8 h-8 rounded-xl bg-slate-100 font-black text-base">−</button>
+                      <span class="w-6 text-center text-sm font-black">${qty}</span>
+                    ` : ''}
+                    <button
+                      type="button"
+                      ${isOut ? 'disabled' : ''}
+                      onclick="changeVisitQty(getLoggedSupplier(), '${prod.id}', 1)"
+                      class="h-8 ${qty > 0 ? 'w-8' : 'px-3'} rounded-xl font-extrabold text-xs ${!isOut ? 'bg-emerald-600 text-white active:scale-90' : 'bg-slate-100 text-slate-400'}"
+                    >
+                      ${qty > 0 ? '+' : minQ > 1 ? `+ ${minQ}` : '+ Sumar'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Medio de pago acordado</label>
+              <select
+                onchange="state.visitPayment = this.value; saveState();"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold"
+              >
+                ${sup.paymentMethods.map(pm => `<option value="${escapeHtml(pm)}" ${state.visitPayment === pm ? 'selected' : ''}>${escapeHtml(pm)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Observación de visita</label>
+              <input
+                id="visit-note-input"
+                type="text"
+                value="${escapeHtml(state.visitNote)}"
+                oninput="state.visitNote = this.value; saveState();"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"
+              />
+            </div>
+            <div class="flex items-center justify-between pt-1.5 border-t border-slate-100">
+              <span class="text-xs font-bold text-slate-600">${vQty} unid. cargadas</span>
+              <span class="text-lg font-black text-emerald-700">${formatARS(vTotal)}</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-md transition active:scale-[0.98]">
+            Registrar Pedido y Ver Doble Comprobante ✓
+          </button>
+        </form>
+      `;
+    }
+
     function renderSupplierOrders(sup) {
       const myOrders = state.orders.filter(o => o.supplierId === sup.id);
       const otherOrders = state.orders.filter(o => o.supplierId !== sup.id);
       const activeTotal = myOrders.filter(o => o.status !== 'Cancelado').reduce((acc, o) => acc + Number(o.total || 0), 0);
 
       const renderOrderCard = (order, isOther = false) => `
-        <div class="bg-white rounded-2xl p-4 border ${isOther ? 'border-slate-200/80 opacity-95' : 'border-slate-200'} shadow-xs space-y-3">
+        <div class="bg-white rounded-2xl p-4 border ${isOther ? 'border-slate-200/80 opacity-95' : 'border-slate-200'} shadow-xs space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-xs font-black text-orange-600">${escapeHtml(order.id)}</span>
                 <span class="text-xs text-slate-400">· ${escapeHtml(order.createdAt)}</span>
+                ${order.channel ? `<span class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">${escapeHtml(order.channel)}</span>` : ''}
                 ${isOther ? `<span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${escapeHtml(order.supplierName)}</span>` : ''}
               </div>
               <h3 class="text-base font-extrabold text-slate-900 mt-0.5">🏪 ${escapeHtml(order.merchantName)}</h3>
-              <p class="text-xs text-slate-500">${escapeHtml(order.merchantType)} · ${escapeHtml(order.merchantLocality)}</p>
+              <p class="text-xs text-slate-500">${escapeHtml(order.merchantType || '')} · ${escapeHtml(order.merchantLocality)}</p>
             </div>
             <span class="text-xs font-extrabold px-3 py-1 rounded-full border shrink-0 ${getStatusStyle(order.status)}">
               ${escapeHtml(order.status)}
@@ -2208,7 +2528,7 @@
             <p class="text-[11px] font-bold text-slate-500 uppercase">Marcá "Falta" si no tenés stock de un artículo:</p>
             ${order.items.map((it, idx) => `
               <div class="flex items-center justify-between gap-2 text-xs p-2 rounded-xl ${it.missing ? 'bg-rose-100/80 border border-rose-200' : 'bg-white'}">
-                <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-2 min-w-0">
                   ${renderProductVisual(it, 'w-9 h-9')}
                   <span class="text-xs truncate ${it.missing ? 'text-rose-900 line-through' : 'text-slate-800'}"><strong>${it.qty}x</strong> ${escapeHtml(it.name)}</span>
                 </div>
@@ -2236,13 +2556,13 @@
           ${order.note ? `<div class="bg-amber-50/80 border border-amber-200/70 px-3 py-2 rounded-xl text-xs text-amber-950">📝 ${escapeHtml(order.note)}</div>` : ''}
 
           <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5 flex-wrap">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" onclick="changeOrderStatus('${order.id}', 'Confirmado')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition">Confirmar</button>
-              <button type="button" onclick="changeOrderStatus('${order.id}', 'En reparto')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 transition">En reparto</button>
-              <button type="button" onclick="changeOrderStatus('${order.id}', 'Entregado')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">Entregado</button>
+            <div class="flex items-center gap-1 flex-wrap">
+              <button type="button" onclick="changeOrderStatus('${order.id}', 'Confirmado')" class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition">Confirmar</button>
+              <button type="button" onclick="changeOrderStatus('${order.id}', 'En reparto')" class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 transition">En reparto</button>
+              <button type="button" onclick="changeOrderStatus('${order.id}', 'Entregado')" class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">Entregado</button>
             </div>
-            <button type="button" onclick="shareOrderWhatsApp('${order.id}')" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition">
-              WhatsApp
+            <button type="button" onclick="openDualVoucherModal('${order.id}', 'employer')" class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition">
+              🧾 Comprobantes
             </button>
           </div>
         </div>
@@ -2291,7 +2611,7 @@
             </div>
 
             <div class="flex items-center gap-3">
-              <div id="sp-new-photo-preview" class="w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shrink-0">
+              <div id="sp-new-photo-preview" class="w-13 h-13 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shrink-0">
                 ${newProductPhotoBase64
                   ? `<img src="${newProductPhotoBase64}" alt="Vista previa" class="w-full h-full object-cover" />`
                   : getArtworkSvg('alfajor')}
@@ -2299,11 +2619,11 @@
               <div class="flex-1 space-y-1.5">
                 <div class="flex items-center gap-2 flex-wrap">
                   <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-xl transition">
-                    📷 Subir foto
+                    📷 Foto
                     <input id="sp-new-photo-file" type="file" accept="image/*" onchange="handleNewProductPhoto(this)" class="hidden" />
                   </label>
                   ${newProductPhotoBase64 ? `
-                    <button type="button" onclick="clearNewProductPhoto()" class="text-xs font-bold text-rose-600 hover:underline">Quitar foto</button>
+                    <button type="button" onclick="clearNewProductPhoto()" class="text-xs font-bold text-rose-600 hover:underline">Quitar</button>
                   ` : ''}
                 </div>
                 <select
@@ -2362,11 +2682,11 @@
               const stText = st === 'available' ? '● En Stock' : st === 'low' ? '⚡ Últimas u.' : '○ Sin Stock';
 
               return `
-                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-2.5">
-                  <div class="flex items-start justify-between gap-2.5">
+                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-2xs space-y-2">
+                  <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
                       <div class="flex flex-col items-center gap-1 shrink-0">
-                        ${renderProductVisual(prod, 'w-15 h-15')}
+                        ${renderProductVisual(prod, 'w-12 h-12')}
                         <label class="cursor-pointer text-[11px] font-bold text-orange-600 hover:underline">
                           Foto
                           <input type="file" accept="image/*" onchange="handleEditProductPhoto('${prod.id}', this)" class="hidden" />
@@ -2401,7 +2721,7 @@
                       </div>
                     </div>
 
-                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                    <div class="flex flex-col items-end gap-1 shrink-0">
                       <button
                         type="button"
                         onclick="cycleSupplierStockStatus('${prod.id}')"
@@ -2419,7 +2739,7 @@
                     </div>
                   </div>
 
-                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                  <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
                     <div class="flex items-center gap-1">
                       <span class="text-sm font-bold text-slate-400">$</span>
                       <input
@@ -2461,7 +2781,7 @@
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de la distribuidora</label>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nombre distribuidora</label>
                 <input id="prof-name" type="text" value="${escapeHtml(sup.name)}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold" />
               </div>
               <div>
@@ -2470,6 +2790,11 @@
                   ${RUBROS_PROVEEDOR.filter(r => r !== 'Todos').map(r => `<option value="${r}" ${sup.rubro === r ? 'selected' : ''}>${r}</option>`).join('')}
                 </select>
               </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Preventista / Referente en ruta</label>
+              <input id="prof-rep" type="text" value="${escapeHtml(sup.repName || '')}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
             </div>
 
             <div>
@@ -2608,13 +2933,19 @@
                   </select>
                 </div>
                 <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Preventista</label>
+                  <input id="reg-s-rep" type="text" value="Preventa Directa" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Zona de cobertura</label>
+                  <input id="reg-s-zone" type="text" value="Perico y El Carmen" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+                </div>
+                <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">Días de reparto</label>
                   <input id="reg-s-days" type="text" value="Mar y Jue · Mañana" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
                 </div>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Zona de cobertura</label>
-                <input id="reg-s-zone" type="text" value="Perico y El Carmen" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Medios de pago que acepta</label>
@@ -2791,6 +3122,8 @@
 
         if (state.supplierTab === 'orders') {
           main.innerHTML = renderSupplierOrders(sup);
+        } else if (state.supplierTab === 'visit') {
+          main.innerHTML = renderSupplierVisitOrder(sup);
         } else if (state.supplierTab === 'catalog') {
           main.innerHTML = renderSupplierCatalog(sup);
         } else {
@@ -2799,21 +3132,25 @@
 
         const pendingCount = state.orders.filter(o => o.supplierId === sup.id && o.status === 'Pendiente').length;
         bottomNav.innerHTML = `
-          <div class="grid grid-cols-4 gap-1">
-            <button type="button" onclick="state.supplierTab='orders'; saveState(); render();" class="relative flex flex-col items-center py-1 rounded-xl text-[11px] font-extrabold transition ${state.supplierTab === 'orders' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600'}">
+          <div class="grid grid-cols-5 gap-0.5">
+            <button type="button" onclick="state.supplierTab='orders'; saveState(); render();" class="relative flex flex-col items-center py-1 rounded-xl text-[10px] font-extrabold transition ${state.supplierTab === 'orders' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600'}">
               <span class="text-lg leading-none mb-0.5">📥</span>
               <span>Pedidos</span>
-              ${pendingCount > 0 ? `<span class="absolute top-0 right-3 bg-rose-600 text-white text-[10px] font-black px-1.5 rounded-full">${pendingCount}</span>` : ''}
+              ${pendingCount > 0 ? `<span class="absolute top-0 right-1 bg-rose-600 text-white text-[10px] font-black px-1.5 rounded-full">${pendingCount}</span>` : ''}
             </button>
-            <button type="button" onclick="state.supplierTab='catalog'; saveState(); render();" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-extrabold transition ${state.supplierTab === 'catalog' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600'}">
+            <button type="button" onclick="state.supplierTab='visit'; saveState(); render();" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-extrabold transition ${state.supplierTab === 'visit' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600'}">
+              <span class="text-lg leading-none mb-0.5">📝</span>
+              <span>Visita</span>
+            </button>
+            <button type="button" onclick="state.supplierTab='catalog'; saveState(); render();" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-extrabold transition ${state.supplierTab === 'catalog' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600'}">
               <span class="text-lg leading-none mb-0.5">🏷️</span>
               <span>Catálogo</span>
             </button>
-            <button type="button" onclick="state.supplierTab='profile'; saveState(); render();" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-extrabold transition ${state.supplierTab === 'profile' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600'}">
+            <button type="button" onclick="state.supplierTab='profile'; saveState(); render();" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-extrabold transition ${state.supplierTab === 'profile' ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600'}">
               <span class="text-lg leading-none mb-0.5">⚙️</span>
-              <span>Mi Perfil</span>
+              <span>Perfil</span>
             </button>
-            <button type="button" onclick="logoutSupplier()" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-extrabold text-slate-600 hover:text-rose-600 transition">
+            <button type="button" onclick="logoutSupplier()" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-extrabold text-slate-600 hover:text-rose-600 transition">
               <span class="text-lg leading-none mb-0.5">🚪</span>
               <span>Cambiar</span>
             </button>
